@@ -106,6 +106,7 @@ module.exports = (function(){
             };
             return retv;
         } else {
+            if (me.eof()) return Promise.reject("EOF");
             return new Promise(function(resolve, reject){
                 me.queue.unshift({
                     resolve: function(data){
